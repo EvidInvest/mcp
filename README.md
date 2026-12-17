@@ -33,16 +33,18 @@ Use the full endpoint URL including `/mcp`.
 
 ### Claude (claude.ai / desktop)
 
-1. Settings → Connectors → Add custom connector.
-2. Paste `https://mcp.evidinvest.com/mcp`.
+1. Open Customize → Connectors, click + Add, then Add custom connector.
+2. Paste `https://mcp.evidinvest.com/mcp`, leave the sign-in method on OAuth, then Add and Connect.
 3. Sign in or create a free EvidInvest account in the window that opens, then approve access.
 4. Ask a question, for example: "Use EvidInvest to show Apple's last four quarterly income statements with the filing citations."
 
 ### ChatGPT
 
-1. Settings → Apps & Connectors → enable developer mode → Create connector.
-2. Paste `https://mcp.evidinvest.com/mcp` and choose OAuth.
+1. Open Plugins, select the plus button, then Add custom MCP server. (Menus vary by plan; look for the option to add a custom MCP server or connector.)
+2. Enter `https://mcp.evidinvest.com/mcp` and choose OAuth.
 3. Sign in or create a free EvidInvest account, then approve access.
+
+Full steps: https://evidinvest.com/mcp
 
 ### API key (Claude Code, Cursor, scripts)
 
