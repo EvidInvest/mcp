@@ -1,9 +1,8 @@
 # EvidInvest MCP
 
-**SEC filings and financial data for AI agents — credit-metered, no subscription.**
-46 tools: SEC filings & earnings-transcript search, company financials, DCF/WACC/CAGR
-valuation, portfolio optimization, and SEC 10-K supply-chain intelligence. Pay-as-you-go
-credits from $5; they never expire.
+**SEC filings and financial data for AI agents. Free to start, from $10, no subscription.**
+SEC filings & earnings-transcript search, company financials, DCF/WACC/CAGR
+valuation, 13F holdings, portfolio optimization, and SEC 10-K supply-chain intelligence.
 
 Public docs, connection info, prompt skills, and sample apps for the **EvidInvest MCP** ecosystem.
 
@@ -28,7 +27,24 @@ It is for:
 Current hosted gateway:
 - **Endpoint:** `https://mcp.evidinvest.com/mcp`
 - **Transport:** `streamable-http`
-- **Auth:** `Authorization: Bearer evid_sk_...`
+- **Auth:** OAuth sign-in (Claude, ChatGPT and other clients that support remote connectors), or an API key sent as `Authorization: Bearer evid_sk_...`
+
+Use the full endpoint URL including `/mcp`.
+
+### Claude (claude.ai / desktop)
+
+1. Settings → Connectors → Add custom connector.
+2. Paste `https://mcp.evidinvest.com/mcp`.
+3. Sign in or create a free EvidInvest account in the window that opens, then approve access.
+4. Ask a question, for example: "Use EvidInvest to show Apple's last four quarterly income statements with the filing citations."
+
+### ChatGPT
+
+1. Settings → Apps & Connectors → enable developer mode → Create connector.
+2. Paste `https://mcp.evidinvest.com/mcp` and choose OAuth.
+3. Sign in or create a free EvidInvest account, then approve access.
+
+### API key (Claude Code, Cursor, scripts)
 
 Get an API key at:
 - **https://evidinvest.com/developers**
@@ -46,17 +62,17 @@ The included `claude-plugin.json` is an example configuration artifact, but alwa
 
 ## What EvidInvest MCP gives you
 
-46 tools across 7 categories:
+Tool categories (the server's `tools/list` is the current catalogue):
 
-| Category | Tools | Examples |
-|----------|-------|---------|
-| **Financial Data** | 6 | Company profile, income statement, balance sheet, cash flow, growth rates, PE ratios |
-| **Market Data** | 8 | Current price, historical prices, enterprise value, peers, multiples, dividends |
-| **Calculations** | 5 | WACC, DCF, margin of safety, comparables, DDM |
-| **Valuations** | 8 | Company snapshot, fair value range, reverse DCF, stock comparison, CAGR matrix, growth trajectory |
-| **Portfolio Analytics** | 2 | MPT optimization (Max Sharpe / Min Variance), risk decomposition (VaR, CVaR) |
-| **Portfolio Management** | 8 | Create/list/delete stock lists, add/remove symbols, watchlist toggle |
-| **SEC Intelligence** | 6 | Supply chain mapping, risk extraction, chokepoint detection from 10-K/20-F filings |
+| Category | Examples |
+|----------|---------|
+| **Financial Data** | Company profile, income statement, balance sheet, cash flow, growth rates, PE ratios |
+| **Market Data** | Current price, historical prices, enterprise value, peers, multiples, dividends |
+| **Calculations** | WACC, DCF, margin of safety, comparables, DDM |
+| **Valuations** | Company snapshot, fair value range, reverse DCF, stock comparison, CAGR matrix, growth trajectory |
+| **Portfolio Analytics** | MPT optimization (Max Sharpe / Min Variance), risk decomposition (VaR, CVaR) |
+| **Portfolio Management** | Create/list/delete stock lists, add/remove symbols, watchlist toggle |
+| **SEC Intelligence** | Supply chain mapping, risk extraction, chokepoint detection from 10-K/20-F filings |
 
 ### Portfolio Management
 Manage your stock lists, watchlists, and portfolio lists without the UI:
@@ -111,24 +127,17 @@ See the sample README for local setup instructions.
 
 ## Getting Started
 
-1. Sign up at **https://evidinvest.com/developers** to grab an API key.
-   <!-- TODO: replace with `create_account` MCP tool once it ships -->
-2. Configure your MCP client to connect to `https://mcp.evidinvest.com/mcp` with `Authorization: Bearer evid_sk_...`, or use the npm proxy package `@evidinvest/mcp-server`.
-3. New accounts include a free monthly tool-call allowance — top up with credits when you need more (see below).
+1. In Claude or ChatGPT, add `https://mcp.evidinvest.com/mcp` as a connector and sign in (steps above). No API key needed.
+2. For other clients, sign up at **https://evidinvest.com/developers** for an API key and connect to `https://mcp.evidinvest.com/mcp` with `Authorization: Bearer evid_sk_...`, or use the npm proxy package `@evidinvest/mcp-server`.
+3. Accounts are free to start; add a credit pack when you need more (see below).
 
-## Credits & Pricing
+## Pricing
 
-EvidInvest MCP uses a credit system: every tool call deducts one credit from your account.
+Free to start, credit packs from $10, no subscription. Current packs and your balance are at **https://evidinvest.com/developers**.
 
-- **Free tier** — every account gets a monthly free allowance to try MCP without paying.
-- **Top-up tiers** (one-time purchases, credits never expire):
-  - **100 credits** — $5
-  - **500 credits** — $19
-  - **2,000 credits** — $59
+If a call is refused because the account has no credits left, the error message links to the same page.
 
-Manage your balance and top up at **https://evidinvest.com/developers**.
-
-If a tool call returns a `payment required` error, your balance is at zero — top up or wait for next month's free refresh.
+EvidInvest is operated by EBD Sweden AB (Sweden), the seller and merchant of record.
 
 ## License
 
